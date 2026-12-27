@@ -50,6 +50,25 @@ select option{color:#111}
 .wa{position:fixed;right:20px;bottom:20px;z-index:50;background:#25d366;color:#062b16;font-weight:900;text-decoration:none;padding:.95rem 1.4rem;border-radius:999px;box-shadow:0 18px 45px rgba(0,0,0,.45)}
 footer{text-align:center;color:#93a39a;padding:2.6rem 1rem}
 @media(max-width:860px){.grid2{grid-template-columns:1fr}.stop{left:1.2rem;right:1.2rem;bottom:4.2rem}.progress{display:none}}
+
+/* FOOD BOX 3D */
+.box-sec{text-align:center;padding:4.5rem 1.4rem 1rem}
+.box-scene{perspective:1200px;height:380px;display:grid;place-items:center;cursor:pointer}
+.foodbox{position:relative;width:300px;height:210px;transform-style:preserve-3d;transform:rotateX(18deg) rotateY(-14deg);transition:transform .6s}
+.box-scene:hover .foodbox{transform:rotateX(10deg) rotateY(-4deg)}
+.fb-front{position:absolute;inset:70px 0 0;background:linear-gradient(160deg,#1d3a24,#0d2013);border:2px solid rgba(168,224,99,.7);border-radius:0 0 1.2rem 1.2rem;display:grid;place-items:center;font-family:Georgia,serif;font-size:1.35rem;padding-top:2rem}
+.fb-front span{color:var(--lime)}
+.fb-dish{position:absolute;left:50%;top:26px;width:230px;height:110px;transform:translateX(-50%) scale(.6);opacity:0;transition:.7s cubic-bezier(.2,1.4,.4,1);border-radius:50%;object-fit:cover;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.open .fb-dish{transform:translateX(-50%) translateY(-58px) scale(1);opacity:1}
+.fb-lid{position:absolute;left:0;right:0;top:38px;height:56px;background:linear-gradient(160deg,#2c5236,#122a19);border:2px solid rgba(168,224,99,.8);border-radius:1rem;transform-origin:top center;transform:rotateX(0);transition:.8s cubic-bezier(.3,1.3,.4,1);display:grid;place-items:center;font-weight:900;letter-spacing:.3em;color:#dff2c8;font-size:.8rem}
+.open .fb-lid{transform:rotateX(-118deg)}
+.spoon{position:absolute;right:-30px;top:-10px;font-size:3.4rem;opacity:0;transform:rotate(20deg)}
+.open .spoon{animation:bite 2.6s ease-in-out infinite}
+@keyframes bite{0%{opacity:0;transform:translate(60px,-40px) rotate(30deg)}25%{opacity:1;transform:translate(-70px,26px) rotate(-14deg)}50%{transform:translate(-120px,-46px) rotate(-30deg)}75%{opacity:1}100%{opacity:0;transform:translate(-190px,-90px) rotate(-40deg)}}
+.thumb{position:fixed;z-index:90;font-size:2rem;pointer-events:none;animation:thumbFly 1.6s ease-out forwards}
+@keyframes thumbFly{to{transform:translate(var(--tx),-260px) rotate(var(--tr));opacity:0}}
+.sell{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.3rem;margin-top:2rem;text-align:left}
+.sell .card .body{min-height:0}.sell p{min-height:0}
 </style></head><body>
 
 <!-- SCROLL = WALK IN -->
@@ -105,6 +124,31 @@ footer{text-align:center;color:#93a39a;padding:2.6rem 1rem}
 </div>
 </div></main>
 
+
+<section class="box-sec"><div class="inner">
+<h2 class="sec">Tap the box. <em>Taste first.</em></h2>
+<p class="sub" style="margin-inline:auto">Our fresh box opens in 3D — spoon takes the first bite, you take the rest.</p>
+<div class="box-scene" id="boxScene" title="Tap to open">
+<div class="foodbox">
+<img class="fb-dish" src="img-dish1.jpg" alt="Fresh microgreen bowl">
+<div class="fb-lid">NUTRIDENSE FRESH</div>
+<div class="fb-front">NutriDense <span>Naturals</span></div>
+<div class="spoon">🥄</div>
+</div></div>
+<p style="color:#a9bb93">👆 Tap the box to open it</p>
+
+<h2 class="sec" style="margin-top:4rem">What we <em>sell</em></h2>
+<div class="sell">
+<article class="card"><div class="body"><h3>🥣 Microgreen Dips</h3><p>Creamy herb dips made from young greens — for snacks, sandwiches and bowls.</p></div></article>
+<article class="card"><div class="body"><h3>🌿 Microgreen Powders</h3><p>Daily greens powder for smoothies, soups and dough. One spoon, full nutrition.</p></div></article>
+<article class="card"><div class="body"><h3>🥗 Fresh Bowls & Salads</h3><p>Power bowls and garden salads built fresh at the counter, every day.</p></div></article>
+<article class="card"><div class="body"><h3>📦 Delivery & Pickup</h3><p>Order on WhatsApp for home delivery, or pick up fresh from the counter.</p></div></article>
+</div>
+
+<h2 class="sec" style="margin-top:4rem">Contact <em>us</em></h2>
+<p class="sub" style="margin-inline:auto">📧 umairkhattak054@gmail.com &nbsp;•&nbsp; 💬 WhatsApp ordering &nbsp;•&nbsp; 🍽 Table booking above<br>
+Fresh batches daily — message us for today's menu, bulk orders and table reservations.</p>
+</div></section>
 <footer><b style="color:#fff">NutriDense Naturals</b> • Microgreen Dips, Powders &amp; Fresh Bowls<br>
 Contact: umairkhattak054@gmail.com</footer>
 <a class="wa" href="https://wa.me/910000000000?text=Hi%20NutriDense%20Naturals!" target="_blank" rel="noopener">💬 Order on WhatsApp</a>
@@ -155,4 +199,15 @@ document.getElementById('bookForm').addEventListener('submit',e=>{e.preventDefau
  const f=new FormData(e.target);
  const body=encodeURIComponent(`Name: ${f.get('name')}\nPhone: ${f.get('phone')}\nGuests: ${f.get('guests')}\nWhen: ${f.get('when')}`);
  location.href=`mailto:umairkhattak054@gmail.com?subject=${encodeURIComponent('Table booking — '+f.get('name'))}&body=${body}`;});
+
+/* food box open + spoon bite + thumbs burst */
+const boxScene=document.getElementById('boxScene');let boxOpen=false;
+function thumbs(n){for(let i=0;i<n;i++){const s=document.createElement('span');s.className='thumb';s.textContent='👍';
+ const r=boxScene.getBoundingClientRect();
+ s.style.left=(r.left+r.width/2+(Math.random()*160-80))+'px';s.style.top=(r.top+r.height/2)+'px';
+ s.style.setProperty('--tx',(Math.random()*220-110)+'px');s.style.setProperty('--tr',(Math.random()*70-35)+'deg');
+ document.body.appendChild(s);setTimeout(()=>s.remove(),1700);}}
+boxScene.addEventListener('click',()=>{boxOpen=!boxOpen;boxScene.classList.toggle('open',boxOpen);
+ if(boxOpen)thumbs(14);});
+setTimeout(()=>{if(!boxOpen){boxOpen=true;boxScene.classList.add('open');thumbs(10);}},2600);
 </script></body></html>
