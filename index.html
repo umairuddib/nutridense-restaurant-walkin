@@ -125,17 +125,45 @@ footer{text-align:center;color:#93a39a;padding:2.6rem 1rem}
 .intro .open .fb-dish{transform:translateX(-50%) translateY(-205px) scale(1.18)}
 .box-scene{height:520px}
 .spoon{font-size:5rem;right:-56px}
+
+/* EXPLODED LAYERS INSIDE BOX */
+.explode{position:absolute;left:50%;top:30px;width:min(460px,88vw);height:230px;transform:translateX(-50%);z-index:4;pointer-events:none}
+.explode .xl{position:absolute;left:50%;width:100%;height:104px;object-fit:cover;border-radius:50%;
+ transform:translateX(-50%) translateY(70px) scale(.72);opacity:0;transition:1s cubic-bezier(.2,1.25,.35,1);
+ box-shadow:0 30px 50px rgba(0,0,0,.55)}
+.explode .xt{position:absolute;left:calc(100% + 14px);transform:translateY(-50%);background:rgba(6,18,10,.88);
+ border:1px solid rgba(168,224,99,.65);color:#eaf6d8;border-radius:999px;padding:.4rem .95rem;font-weight:900;
+ font-size:.82rem;opacity:0;transition:.7s;white-space:nowrap}
+.open .explode .xl{opacity:1}
+.open .explode .x1{transform:translateX(-50%) translateY(-196px) scale(1)}
+.open .explode .x2{transform:translateX(-50%) translateY(-118px) scale(1);transition-delay:.12s}
+.open .explode .x3{transform:translateX(-50%) translateY(-40px) scale(1);transition-delay:.24s}
+.open .explode .x4{transform:translateX(-50%) translateY(38px) scale(1);transition-delay:.36s}
+.open .explode .x5{transform:translateX(-50%) translateY(116px) scale(1);transition-delay:.48s}
+.open .explode .xt{opacity:1;transition-delay:.55s}
+.explode .xt1{top:-144px}.explode .xt2{top:-66px}.explode .xt3{top:12px}.explode .xt4{top:90px}.explode .xt5{top:168px}
+.order-now{display:inline-block;margin-top:1.2rem;background:linear-gradient(135deg,#25d366,#a8e063);color:#062b16;
+ font-weight:900;font-size:1.05rem;padding:1rem 2.4rem;border-radius:999px;text-decoration:none;box-shadow:0 20px 45px rgba(37,211,102,.35)}
+.intro .order-now{position:absolute;bottom:5.2rem;left:50%;transform:translateX(-50%);opacity:0;transition:.6s}
+.intro.yum .order-now{opacity:1}
+@media(max-width:760px){.explode .xt{left:auto;right:-6px;font-size:.7rem;padding:.3rem .6rem}}
 </style></head><body>
 <div class="intro" id="intro">
 <div class="intro-name">NutriDense <span>Naturals</span></div><div class="yummy">Yummy Yummy! 😋</div>
 <div class="box-scene" id="introBox" style="pointer-events:none">
 <div class="foodbox">
-<img class="fb-dish" src="img-dish1.jpg" alt="Fresh microgreen bowl">
+<div class="explode">
+<img class="xl x1" src="img-dish1.jpg" alt="Microgreens layer"><span class="xt xt1">🌿 Microgreens</span>
+<img class="xl x2" src="img-dish2.jpg" alt="Cheese layer"><span class="xt xt2">🧀 Cheese</span>
+<img class="xl x3" src="img-dish3.jpg" alt="Vegetables layer"><span class="xt xt3">🥦 Vegetables</span>
+<img class="xl x4" src="img-counter.jpg" alt="Burger protein layer"><span class="xt xt4">🍔 Burger / Protein</span>
+<img class="xl x5" src="img-table.jpg" alt="Rice layer"><span class="xt xt5">🍚 Herbed Rice</span>
+</div>
 <div class="fb-lid">NUTRIDENSE FRESH</div>
 <div class="fb-front">NutriDense <span>Naturals</span></div>
 <div class="spoon">🥄</div>
 </div></div>
-<button class="skip" onclick="endIntro()">Skip intro →</button>
+<a class="order-now" href="https://wa.me/923361393558?text=Hi%20NutriDense%20Naturals!%20I%20want%20to%20order%20the%20fresh%20platter%20(rice%2C%20cheese%2C%20vegetables%2C%20burger%2C%20microgreens)." target="_blank" rel="noopener">🛒 Order Now on WhatsApp</a><button class="skip" onclick="endIntro()">Skip intro →</button>
 </div>
 
 
@@ -214,12 +242,18 @@ footer{text-align:center;color:#93a39a;padding:2.6rem 1rem}
 <p class="sub" style="margin-inline:auto">Our fresh box opens in 3D — spoon takes the first bite, you take the rest.</p>
 <div class="box-scene" id="boxScene" title="Tap to open">
 <div class="foodbox">
-<img class="fb-dish" src="img-dish1.jpg" alt="Fresh microgreen bowl">
+<div class="explode">
+<img class="xl x1" src="img-dish1.jpg" alt="Microgreens layer"><span class="xt xt1">🌿 Microgreens</span>
+<img class="xl x2" src="img-dish2.jpg" alt="Cheese layer"><span class="xt xt2">🧀 Cheese</span>
+<img class="xl x3" src="img-dish3.jpg" alt="Vegetables layer"><span class="xt xt3">🥦 Vegetables</span>
+<img class="xl x4" src="img-counter.jpg" alt="Burger protein layer"><span class="xt xt4">🍔 Burger / Protein</span>
+<img class="xl x5" src="img-table.jpg" alt="Rice layer"><span class="xt xt5">🍚 Herbed Rice</span>
+</div>
 <div class="fb-lid">NUTRIDENSE FRESH</div>
 <div class="fb-front">NutriDense <span>Naturals</span></div>
 <div class="spoon">🥄</div>
 </div></div>
-<p style="color:#a9bb93">👆 Tap the box to open it</p>
+<p style="color:#a9bb93">👆 Tap the box — dish layers alag ho jayengi</p><a class="order-now" href="https://wa.me/923361393558?text=Hi%20NutriDense%20Naturals!%20I%20want%20to%20order%20the%20fresh%20platter%20(rice%2C%20cheese%2C%20vegetables%2C%20burger%2C%20microgreens)." target="_blank" rel="noopener">🛒 Order Now on WhatsApp</a>
 
 <h2 class="sec" style="margin-top:4rem">What we <em>sell</em></h2>
 <div class="sell">
@@ -235,7 +269,7 @@ Fresh batches daily — message us for today's menu, bulk orders and table reser
 </div></section>
 <footer><b style="color:#fff">NutriDense Naturals</b> • Microgreen Dips, Powders &amp; Fresh Bowls<br>
 Contact: umairkhattak054@gmail.com</footer>
-<a class="wa" href="https://wa.me/910000000000?text=Hi%20NutriDense%20Naturals!" target="_blank" rel="noopener">💬 Order on WhatsApp</a>
+<a class="wa" href="https://wa.me/923361393558?text=Hi%20NutriDense%20Naturals!" target="_blank" rel="noopener">💬 Order on WhatsApp</a>
 
 <script>
 /* Walk-in scrub engine: one eased scroll value drives frames + stops (walk-in skill pattern) */
@@ -277,7 +311,7 @@ function sendOrder(){const ids=Object.keys(cart);
  const lines=ids.map(id=>{const m=MENU.find(x=>x.id==id);return `• ${m.name} x${cart[id]} = ₹${m.price*cart[id]}`});
  const total=ids.reduce((s,id)=>s+MENU.find(x=>x.id==id).price*cart[id],0);
  const msg=encodeURIComponent(`Hi NutriDense Naturals! I want to order (${document.getElementById('mode').value}):\n${lines.join('\n')}\nTotal: ₹${total}`);
- window.open(`https://wa.me/910000000000?text=${msg}`,'_blank');}
+ window.open(`https://wa.me/923361393558?text=${msg}`,'_blank');}
 render();
 document.getElementById('bookForm').addEventListener('submit',e=>{e.preventDefault();
  const f=new FormData(e.target);
@@ -303,7 +337,7 @@ function endIntro(){if(intro.classList.contains('done'))return;
  setTimeout(()=>intro.remove(),1000);}
 setTimeout(()=>introBox.classList.add('open'),1150);          /* box opens, spoon lifts */
 setTimeout(()=>{intro.classList.add('yum');thumbs(16);},2950); /* Yummy + thumbs */
-setTimeout(endIntro,4850);                                     /* website opens */
+setTimeout(endIntro,7200);                                     /* website opens */
 intro.addEventListener('click',e=>{if(e.target.id!=='intro')return;endIntro();});
 
 if(location.hash==='#layers'){document.getElementById('dishStack').classList.add('open');setTimeout(()=>document.querySelector('.layers-sec').scrollIntoView(),100);}
