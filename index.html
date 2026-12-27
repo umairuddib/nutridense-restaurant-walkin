@@ -69,7 +69,43 @@ footer{text-align:center;color:#93a39a;padding:2.6rem 1rem}
 @keyframes thumbFly{to{transform:translate(var(--tx),-260px) rotate(var(--tr));opacity:0}}
 .sell{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.3rem;margin-top:2rem;text-align:left}
 .sell .card .body{min-height:0}.sell p{min-height:0}
+
+/* INTRO: packing box -> open -> spoon -> Yummy -> site */
+.intro{position:fixed;inset:0;z-index:200;background:radial-gradient(75% 65% at 50% 38%,#173a22,#040805 72%);display:grid;place-items:center;transition:opacity .9s ease,visibility .9s}
+.intro.done{opacity:0;visibility:hidden}
+.intro .box-scene{height:auto;cursor:default}
+.intro .foodbox{animation:boxIn 1s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes boxIn{from{transform:translateY(190px) rotateX(38deg) rotateY(-32deg) scale(.7);opacity:0}
+ to{transform:translateY(0) rotateX(18deg) rotateY(-14deg) scale(1);opacity:1}}
+.intro .fb-lid{transition-delay:.15s}
+.yummy{position:absolute;left:50%;top:15%;white-space:nowrap;transform:translateX(-50%) scale(.4);font-family:Georgia,serif;font-style:italic;
+ font-size:clamp(3rem,9vw,6rem);color:var(--lime);opacity:0;text-shadow:0 18px 50px rgba(168,224,99,.45)}
+.intro.yum .yummy{animation:yumPop 1.1s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes yumPop{0%{opacity:0;transform:translateX(-50%) scale(.4) rotate(-8deg)}
+ 60%{opacity:1;transform:translateX(-50%) scale(1.12) rotate(3deg)}
+ 100%{opacity:1;transform:translateX(-50%) scale(1) rotate(0)}}
+.intro .skip{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.08);
+ border:1px solid rgba(255,255,255,.25);color:#e8f2dc;border-radius:999px;padding:.65rem 1.5rem;font-weight:800;cursor:pointer}
+
+.intro-name{position:absolute;top:2.2rem;left:50%;transform:translateX(-50%);font-family:Georgia,serif;
+ font-size:clamp(1.6rem,4vw,2.6rem);letter-spacing:.16em;color:#fff;white-space:nowrap;animation:nameIn 1s ease both}
+.intro-name span{color:var(--lime)}
+@keyframes nameIn{from{opacity:0;transform:translateX(-50%) translateY(-26px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+.intro .fb-dish{transition:1s cubic-bezier(.2,1.35,.4,1)}
+.intro .open .fb-dish{transform:translateX(-50%) translateY(-150px) scale(1.35);z-index:3}
 </style></head><body>
+<div class="intro" id="intro">
+<div class="intro-name">NutriDense <span>Naturals</span></div><div class="yummy">Yummy Yummy! 😋</div>
+<div class="box-scene" id="introBox" style="pointer-events:none">
+<div class="foodbox">
+<img class="fb-dish" src="img-dish1.jpg" alt="Fresh microgreen bowl">
+<div class="fb-lid">NUTRIDENSE FRESH</div>
+<div class="fb-front">NutriDense <span>Naturals</span></div>
+<div class="spoon">🥄</div>
+</div></div>
+<button class="skip" onclick="endIntro()">Skip intro →</button>
+</div>
+
 
 <!-- SCROLL = WALK IN -->
 <section class="walk" id="walk"><div class="stage" id="stage">
@@ -210,4 +246,15 @@ function thumbs(n){for(let i=0;i<n;i++){const s=document.createElement('span');s
 boxScene.addEventListener('click',()=>{boxOpen=!boxOpen;boxScene.classList.toggle('open',boxOpen);
  if(boxOpen)thumbs(14);});
 setTimeout(()=>{if(!boxOpen){boxOpen=true;boxScene.classList.add('open');thumbs(10);}},2600);
+
+/* intro sequence: box arrives -> opens -> spoon bite -> Yummy -> website */
+const intro=document.getElementById('intro'),introBox=document.getElementById('introBox');
+document.body.style.overflow='hidden';
+function endIntro(){if(intro.classList.contains('done'))return;
+ intro.classList.add('done');document.body.style.overflow='';
+ setTimeout(()=>intro.remove(),1000);}
+setTimeout(()=>introBox.classList.add('open'),1150);          /* box opens, spoon lifts */
+setTimeout(()=>{intro.classList.add('yum');thumbs(16);},2950); /* Yummy + thumbs */
+setTimeout(endIntro,4850);                                     /* website opens */
+intro.addEventListener('click',e=>{if(e.target.id!=='intro')return;endIntro();});
 </script></body></html>
