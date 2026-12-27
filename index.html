@@ -93,6 +93,38 @@ footer{text-align:center;color:#93a39a;padding:2.6rem 1rem}
 @keyframes nameIn{from{opacity:0;transform:translateX(-50%) translateY(-26px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
 .intro .fb-dish{transition:1s cubic-bezier(.2,1.35,.4,1)}
 .intro .open .fb-dish{transform:translateX(-50%) translateY(-150px) scale(1.35);z-index:3}
+
+/* EXPLODED DISH LAYERS */
+.layers-sec{text-align:center;padding:4rem 1.4rem 1rem}
+.dish-stack{position:relative;width:min(430px,88vw);height:460px;margin:1rem auto;cursor:pointer}
+.layer{position:absolute;left:50%;width:320px;max-width:82vw;height:118px;object-fit:cover;border-radius:50%;
+ transform:translateX(-50%);transition:.85s cubic-bezier(.2,1.25,.35,1);box-shadow:0 34px 55px rgba(0,0,0,.55)}
+.layer-tag{position:absolute;left:calc(50% + 150px);transform:translateY(-50%);background:rgba(6,18,10,.85);
+ border:1px solid rgba(168,224,99,.6);color:#eaf6d8;border-radius:999px;padding:.45rem 1rem;font-weight:900;
+ font-size:.85rem;opacity:0;transition:.6s;white-space:nowrap}
+.layer-tag:before{content:"";position:absolute;left:-42px;top:50%;width:42px;height:2px;background:var(--lime)}
+.dish-stack .l1{top:150px;z-index:5}.dish-stack .l2{top:178px;z-index:4}
+.dish-stack .l3{top:206px;z-index:3}.dish-stack .l4{top:234px;z-index:2}
+.dish-stack:hover .l1,.dish-stack.open .l1{top:6px}
+.dish-stack:hover .l2,.dish-stack.open .l2{top:118px}
+.dish-stack:hover .l3,.dish-stack.open .l3{top:230px}
+.dish-stack:hover .l4,.dish-stack.open .l4{top:342px}
+.dish-stack .t1{top:210px}.dish-stack .t2{top:238px}.dish-stack .t3{top:266px}.dish-stack .t4{top:294px}
+.dish-stack:hover .t1,.dish-stack.open .t1{top:64px;opacity:1}
+.dish-stack:hover .t2,.dish-stack.open .t2{top:176px;opacity:1}
+.dish-stack:hover .t3,.dish-stack.open .t3{top:288px;opacity:1}
+.dish-stack:hover .t4,.dish-stack.open .t4{top:400px;opacity:1}
+@media(max-width:640px){.layer-tag{left:auto;right:0;font-size:.75rem}.layer-tag:before{display:none}}
+
+/* BIG BOX + BIG PLATE */
+.foodbox{width:min(520px,92vw);height:330px}
+.fb-front{inset:118px 0 0;font-size:2rem}
+.fb-lid{top:64px;height:84px;font-size:1.05rem}
+.fb-dish{width:min(460px,88vw);height:210px;top:36px}
+.open .fb-dish{transform:translateX(-50%) translateY(-118px) scale(1.08)}
+.intro .open .fb-dish{transform:translateX(-50%) translateY(-205px) scale(1.18)}
+.box-scene{height:520px}
+.spoon{font-size:5rem;right:-56px}
 </style></head><body>
 <div class="intro" id="intro">
 <div class="intro-name">NutriDense <span>Naturals</span></div><div class="yummy">Yummy Yummy! 😋</div>
@@ -161,6 +193,22 @@ footer{text-align:center;color:#93a39a;padding:2.6rem 1rem}
 </div></main>
 
 
+
+<section class="layers-sec"><div class="inner">
+<h2 class="sec">Every layer, <em>fresh.</em></h2>
+<p class="sub" style="margin-inline:auto">Hover or tap the dish — the layers separate so you can see exactly what goes in.</p>
+<div class="dish-stack" id="dishStack" title="Hover to separate layers">
+<img class="layer l1" src="img-dish1.jpg" alt="Microgreen topping layer">
+<img class="layer l2" src="img-dish2.jpg" alt="Vegetables layer">
+<img class="layer l3" src="img-counter.jpg" alt="Burger and protein layer">
+<img class="layer l4" src="img-dish3.jpg" alt="Rice base layer">
+<span class="layer-tag t1">🌿 Microgreens</span>
+<span class="layer-tag t2">🥦 Fresh Vegetables</span>
+<span class="layer-tag t3">🍔 Burger / Protein</span>
+<span class="layer-tag t4">🍚 Herbed Rice</span>
+</div>
+<p style="color:#a9bb93">👆 Hover / tap the dish to open the layers</p>
+</div></section>
 <section class="box-sec"><div class="inner">
 <h2 class="sec">Tap the box. <em>Taste first.</em></h2>
 <p class="sub" style="margin-inline:auto">Our fresh box opens in 3D — spoon takes the first bite, you take the rest.</p>
@@ -257,4 +305,7 @@ setTimeout(()=>introBox.classList.add('open'),1150);          /* box opens, spoo
 setTimeout(()=>{intro.classList.add('yum');thumbs(16);},2950); /* Yummy + thumbs */
 setTimeout(endIntro,4850);                                     /* website opens */
 intro.addEventListener('click',e=>{if(e.target.id!=='intro')return;endIntro();});
+
+if(location.hash==='#layers'){document.getElementById('dishStack').classList.add('open');setTimeout(()=>document.querySelector('.layers-sec').scrollIntoView(),100);}
+document.getElementById('dishStack').addEventListener('click',function(){this.classList.toggle('open')});
 </script></body></html>
